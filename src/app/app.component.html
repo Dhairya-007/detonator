@@ -1,0 +1,102 @@
+<div class="app">
+  <div class="header">
+    <div class="title">⚠ DETONATE THE BOMB ⚠</div>
+    <div class="hud">
+      <span>LVL <b>{{ game.level() }}/{{ game.TOTAL_LEVELS }}</b></span>
+      <span class="tier-chip" [style.color]="game.tier().color" [style.borderColor]="game.tier().color">
+        {{ game.tier().name }}
+      </span>
+      <span>SCORE <b>{{ game.score() }}</b></span>
+      <span class="mist">MISTAKES <b>{{ game.mistakes() }}/3</b></span>
+      <span>HINTS <b>{{ game.hintsUsed() }}/3</b></span>
+      <span class="inst">INSTABILITY <b>{{ game.instability() }}%</b></span>
+      <span class="timer" [class.warn]="(game.timeLeft() ?? 999) <= 15">
+        {{ game.timeLeft() != null ? '⏱ ' + game.timerLabel() : '' }}
+      </span>
+    </div>
+  </div>
+
+  <div class="left">
+    <h3>Instruction Manual</h3>
+    <div [innerHTML]="game.instructions()"></div>
+  </div>
+
+  <div class="stage">
+    <div class="device">
+      <div class="device-inner">
+        <ng-container #levelHost></ng-container>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <h3>Action Log</h3>
+    <div>
+      <div *ngFor="let l of game.log()" class="log {{ l.kind }}" [innerHTML]="l.text"></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="btn-group">
+      <button class="btn" (click)="game.requestHint()" [disabled]="game.hintsUsed() >= 3">
+        REQUEST HINT ({{ 3 - game.hintsUsed() }} LEFT)
+      </button>
+      <button class="btn" (click)="game.restartLevel()">RESTART LEVEL</button>
+      <button class="btn" (click)="openLevelSelect()">LEVEL SELECT</button>
+      <button class="btn danger" (click)="game.fullReset()">FULL RESET</button>
+    </div>
+    <div class="instab-wrap">
+      <div class="instab-label">INSTABILITY</div>
+      <div class="instab-bar"><div class="instab-fill" [style.width.%]="game.instability()"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" [class.show]="levelSelectOpen()">
+  <div class="ls-panel" *ngIf="levelSelectOpen()">
+    <div class="ls-header">
+      <h2>SELECT A DEVICE</h2>
+      <button class="btn" (click)="closeLevelSelect()">✕ CLOSE</button>
+    </div>
+    <p class="ls-hint">10 difficulty tiers, 5 devices each. Click a tier to expand, then click any level.</p>
+    <div class="ls-cards">
+      <div *ngFor="let t of tiers"
+           class="ls-card"
+           [class.expanded]="expandedTier() === t.index"
+           [style.borderColor]="t.tier.color"
+           (click)="toggleTier(t.index)">
+        <div class="ls-card-head">
+          <span class="ls-card-num" [style.color]="t.tier.color">TIER {{ t.index + 1 }}</span>
+          <span class="ls-card-name" [style.color]="t.tier.color">{{ t.tier.name }}</span>
+          <span class="ls-card-range">LVL {{ t.levels[0] }}–{{ t.levels[4] }}</span>
+        </div>
+        <div class="ls-card-body" *ngIf="expandedTier() === t.index" (click)="$event.stopPropagation()">
+          <button *ngFor="let n of t.levels"
+                  class="ls-level-btn"
+                  [class.current]="n === game.level()"
+                  [style.borderColor]="t.tier.color"
+                  [style.color]="t.tier.color"
+                  (click)="pickLevel(n)">
+            <div class="ls-level-n">{{ n }}</div>
+            <div class="ls-level-tag">{{ n === game.level() ? 'CURRENT' : 'PLAY' }}</div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" [class.show]="!!game.modal()">
+  <div class="modal" *ngIf="game.modal() as m" [class.win]="m.kind==='win'" [class.lose]="m.kind==='lose'">
+    <h2 [innerHTML]="m.title"></h2>
+    <div [innerHTML]="m.body"></div>
+    <div class="actions">
+      <button *ngFor="let a of m.actions"
+              class="btn"
+              [class.danger]="!a.primary && m.kind==='lose'"
+              (click)="a.onClick()">
+        {{ a.label }}
+      </button>
+    </div>
+  </div>
+</div>
