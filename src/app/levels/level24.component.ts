@@ -59,7 +59,7 @@ export class Level24Component implements OnInit, LevelComponent {
       this.start = [rnd(5), rnd(5)];
       this.end = [rnd(5), rnd(5)];
       this.shortest = this.bfs(this.start, this.end);
-    } while (this.shortest.length < 3 || this.shortest.length > 5);
+    } while (this.shortest.length < 5 || this.shortest.length > 7);
     this.knight = [...this.start];
     this.path = [[...this.start]];
     this.game.setInstructions(`

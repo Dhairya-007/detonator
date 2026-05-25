@@ -56,7 +56,7 @@ export class Level28Component implements OnInit, LevelComponent {
   ngOnInit() {
     this.game.registerLevel(this);
     this.serial = this.game.serial();
-    this.word = pick(['ARM', 'FUSE', 'WIRE', 'BOMB', 'CUT', 'TRIP']);
+    this.word = pick(['DEFUSE', 'PRIMED', 'CIRCUIT', 'RELAY', 'IGNITER', 'TRIGGER']);
     this.game.setInstructions(`
       <p><b>Device 28 — Phone Keypad</b></p>
       <p>Standard T9 mapping: 2=ABC, 3=DEF, 4=GHI, 5=JKL, 6=MNO, 7=PQRS, 8=TUV, 9=WXYZ.</p>

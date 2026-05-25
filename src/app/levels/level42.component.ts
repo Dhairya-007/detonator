@@ -48,7 +48,6 @@ export class Level42Component implements OnInit, LevelComponent {
     const presses = 4 + Math.floor(Math.random() * 6);
     for (let i = 0; i < presses; i++) this.toggle(Math.floor(Math.random() * 5), Math.floor(Math.random() * 5));
     if (this.onCount === 0) this.toggle(0, 0);
-    this.game.startTimer(240);
     this.game.setInstructions(`
       <p><b>Device 42 — Lights Out 5×5</b></p>
       <p>Click a cell to toggle it and its 4 orthogonal neighbors. Goal: all 25 OFF.</p>

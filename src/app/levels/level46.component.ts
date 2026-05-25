@@ -129,7 +129,6 @@ export class Level46Component implements OnInit, LevelComponent {
     const seed = Array.from({ length: 4 }, () => Math.random() < 0.5);
     this.p3Target = this.p3Bytes.reduce((x, b, i) => seed[i] ? x ^ b : x, 0);
     this.p4Seq = Array.from({ length: 5 }, () => rnd(4));
-    this.game.startTimer(360);
     this.game.setInstructions(`
       <p><b>Device 46 — Penta Composite</b></p>
       <p>Five phases — solve in order.</p>
@@ -138,8 +137,7 @@ export class Level46Component implements OnInit, LevelComponent {
       <div class="rule">P3 — XOR enabled bytes equals target.</div>
       <div class="rule">P4 — memorize then repeat the 5-flash sequence.</div>
       <div class="rule">P5 — pick (vowels in serial) mod 4.</div>
-      <div class="rule warn">⏱ 360s.</div>
-    `);
+          `);
     setTimeout(() => this.playP4Once(), 600);
   }
 

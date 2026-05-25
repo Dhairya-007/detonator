@@ -55,12 +55,12 @@ export class Level29Component implements OnInit, OnDestroy, LevelComponent {
   ngOnInit() {
     this.game.registerLevel(this);
     this.serial = this.game.serial();
-    this.sequence = Array.from({ length: 6 }, () => rnd(4));
+    this.sequence = Array.from({ length: 9 }, () => rnd(4));
     this.game.setInstructions(`
       <p><b>Device 29 — Memory Pad</b></p>
-      <p>Six-step sequence. Watch it, then play it back. REPLAY shows it again (uses no hint).</p>
+      <p>Nine-step sequence. Watch it, then play it back. REPLAY shows it again (uses no hint).</p>
       <div class="rule">Press the buttons in the EXACT order they flashed.</div>
-      <div class="rule note">When all 6 are matched, DETONATE.</div>
+      <div class="rule note">When all 9 are matched, DETONATE.</div>
     `);
     setTimeout(() => this.replay(), 400);
   }

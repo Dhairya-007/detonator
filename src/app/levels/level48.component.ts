@@ -49,7 +49,6 @@ export class Level48Component implements OnInit, LevelComponent {
     this.a = 6 + rnd(20);
     this.b = 3 + rnd(15);
     this.op = pick<Op>(['+','-','×']);
-    this.game.startTimer(240);
     this.game.setInstructions(`
       <p><b>Device 48 — Universal Code</b></p>
       <p>Compute four digits and concatenate them as the detonation code.</p>

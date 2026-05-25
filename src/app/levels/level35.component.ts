@@ -14,7 +14,7 @@ import { DetonateButtonComponent } from '../shared/detonate-button.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-device-frame [serial]="serial">
-      <div class="badge cyan">WINDOW: {{ targetMin }} – {{ targetMax }} s</div>
+      <div class="badge cyan">WINDOW: {{ targetMin.toFixed(1) }} – {{ targetMax.toFixed(1) }} s</div>
     </app-device-frame>
 
     <p style="text-align:center;color:var(--dim);font-size:11px">
@@ -53,12 +53,12 @@ export class Level35Component implements OnInit, OnDestroy, LevelComponent {
   ngOnInit() {
     this.game.registerLevel(this);
     this.serial = this.game.serial();
-    this.targetMin = 3 + rnd(4);
-    this.targetMax = this.targetMin + 1;
+    this.targetMin = 3 + rnd(5);
+    this.targetMax = this.targetMin + 0.4;
     this.game.setInstructions(`
       <p><b>Device 35 — Hold & Release</b></p>
       <p>The trigger arms only if held for a precise duration.</p>
-      <div class="rule">Press and HOLD the button. Release between ${this.targetMin}s and ${this.targetMax}s.</div>
+      <div class="rule">Press and HOLD the button. Release between ${this.targetMin.toFixed(1)}s and ${this.targetMax.toFixed(1)}s (a tight 0.4s window).</div>
       <div class="rule warn">Releasing too early or too late = mistake.</div>
     `);
   }

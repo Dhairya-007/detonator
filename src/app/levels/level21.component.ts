@@ -48,7 +48,7 @@ export class Level21Component implements OnInit, LevelComponent {
   ngOnInit() {
     this.game.registerLevel(this);
     this.serial = this.game.serial();
-    this.target = 17 + rnd(220);
+    this.target = 100 + rnd(150);
     this.game.setInstructions(`
       <p><b>Device 21 — Binary Latch</b></p>
       <p>Set 8 bits so the binary representation equals TARGET (0–255).</p>

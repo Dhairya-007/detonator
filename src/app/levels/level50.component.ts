@@ -149,10 +149,9 @@ export class Level50Component implements OnInit, OnDestroy, LevelComponent {
     this.gateTarget = Math.random() < 0.5;
     this.p6Min = 3 + rnd(3);
     this.p6Max = this.p6Min + 1;
-    this.game.startTimer(420);
     this.game.setInstructions(`
       <p><b>Device 50 — FINAL BOSS</b></p>
-      <p>Six phases. ${this.game.TOTAL_LEVELS}/${this.game.TOTAL_LEVELS}. ⏱ 420s. No mercy.</p>
+      <p>Six phases. ${this.game.TOTAL_LEVELS}/${this.game.TOTAL_LEVELS}. No mercy.</p>
       <div class="rule">P1 — last digit ODD → BLUE; EVEN → RED.</div>
       <div class="rule">P2 — tune within ±1 of hidden target.</div>
       <div class="rule">P3 — type 2-digit HEX equal to the decimal target.</div>

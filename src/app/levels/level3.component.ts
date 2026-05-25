@@ -52,14 +52,13 @@ export class Level3Component implements OnInit, LevelComponent {
     let order = this.colors.map((c, i) => ({ i, score: PRIORITY[c] })).sort((a, b) => b.score - a.score);
     if (isEven(lastDigit(this.serial))) order = order.reverse();
     this.solution = order.map(o => o.i);
-    this.game.startTimer(90);
     this.game.setInstructions(`
       <p><b>Device 03 — Button Panel</b></p>
       <p>Press all 4 buttons in the correct order, then DETONATE.</p>
       <div class="rule">Priority high → low: <b style="color:var(--red)">RED</b> → <b style="color:var(--yellow)">YELLOW</b> → <b style="color:var(--green)">GREEN</b> → <b style="color:var(--cyan)">BLUE</b>.</div>
       <div class="rule">Last digit <b>EVEN</b> → press in <b>REVERSE</b> order (low → high).</div>
       <div class="rule">Last digit <b>ODD</b> → press in priority order shown above.</div>
-      <p style="color:var(--dim)">Button labels are decorative — only color matters. ⏱ 90s.</p>
+      <p style="color:var(--dim)">Button labels are decorative — only color matters.</p>
     `);
   }
 

@@ -60,8 +60,8 @@ export class Level45Component implements OnInit, LevelComponent {
     const base = [1,2,3,4,5];
     const rows = shuffle([0,1,2,3,4]);
     this.grid = rows.map(r => base.map((_, c) => ((c + r) % 5) + 1));
-    // Pick 3 random cells to blank.
-    const cells = shuffle([...Array(25).keys()]).slice(0, 3);
+    // Pick 7 random cells to blank for MYTHIC-tier difficulty.
+    const cells = shuffle([...Array(25).keys()]).slice(0, 7);
     cells.forEach(idx => {
       const r = Math.floor(idx / 5), c = idx % 5;
       this.answers[`${r}-${c}`] = this.grid[r][c];
@@ -69,10 +69,9 @@ export class Level45Component implements OnInit, LevelComponent {
       this.grid[r][c] = 0;
       this.blanks.push([r, c]);
     });
-    this.game.startTimer(240);
     this.game.setInstructions(`
       <p><b>Device 45 — Latin Square 5×5</b></p>
-      <p>Three cells need values 1–5 so every row and column has each digit exactly once.</p>
+      <p>Seven cells need values 1–5 so every row and column has each digit exactly once.</p>
       <div class="rule">Click a blank cell to select it, then pick its value.</div>
       <div class="rule note">CLUE — for each blank, list what's already in its row & column; the missing digit is the answer.</div>
     `);

@@ -58,7 +58,6 @@ export class Level16Component implements OnInit, LevelComponent {
         Array.from({ length: 3 }, () => Math.random() < 0.5),
       );
     } while (this.onCount === 0);
-    this.game.startTimer(120);
     this.game.setInstructions(`
       <p><b>Device 16 — Lights Out 3×3</b></p>
       <p>Each click toggles the cell and its orthogonal neighbors (up, down, left, right).</p>

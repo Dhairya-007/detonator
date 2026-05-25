@@ -72,7 +72,6 @@ export class Level7Component implements OnInit, LevelComponent {
       }
     }
     this.solution = this.code.split('').map(L => this.chart.find(x => x.letter === L)!.sym);
-    this.game.startTimer(120);
     this.game.setInstructions(`
       <p><b>Device 07 — Symbol Decoder</b></p>
       <p>Spell the 4-letter code in symbols.</p>

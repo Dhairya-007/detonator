@@ -53,11 +53,10 @@ export class Level47Component implements OnInit, OnDestroy, LevelComponent {
   ngOnInit() {
     this.game.registerLevel(this);
     this.serial = this.game.serial();
-    this.sequence = Array.from({ length: 10 }, () => rnd(6));
-    this.game.startTimer(240);
+    this.sequence = Array.from({ length: 14 }, () => rnd(6));
     this.game.setInstructions(`
       <p><b>Device 47 — Long Memory</b></p>
-      <p>10-step sequence across 6 colored pads.</p>
+      <p>14-step sequence across 6 colored pads. ULTRA LEGEND tier — one mistake budget.</p>
       <div class="rule">Watch the flashes, then repeat exactly. Any wrong press resets your input (not the sequence).</div>
       <div class="rule note">Use REPLAY freely.</div>
     `);

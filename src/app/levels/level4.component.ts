@@ -59,7 +59,6 @@ export class Level4Component implements OnInit, LevelComponent {
       buttons: shuffle([rnd(10), rnd(10), rnd(10), rnd(10)]),
     }));
     this.solution = this.solve();
-    this.game.startTimer(120);
     this.game.setInstructions(`
       <p><b>Device 04 — Display Module</b></p>
       <p>4 stages. The display shows a digit. Pick one button per stage.</p>

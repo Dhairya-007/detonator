@@ -77,7 +77,6 @@ export class Level49Component implements OnInit, LevelComponent {
     this.A = 1 + rnd(5);
     this.cipher = String(this.plain).split('').map(d => String((parseInt(d, 10) + this.A) % 10)).join('');
     this.B = 2 + rnd(5);
-    this.game.startTimer(300);
     this.game.setInstructions(`
       <p><b>Device 49 — Cascade</b></p>
       <p>Three stages — each answer feeds the next.</p>

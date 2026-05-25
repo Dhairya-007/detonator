@@ -56,7 +56,6 @@ export class Level38Component implements OnInit, LevelComponent {
       const shift = this.key.charCodeAt(i) - 65;
       return String.fromCharCode(((c.charCodeAt(0) - 65 + shift) % 26) + 65);
     }).join('');
-    this.game.startTimer(180);
     this.game.setInstructions(`
       <p><b>Device 38 — Vigenère Cipher</b></p>
       <p>Each cipher letter has been shifted by the matching KEY letter's position (A=0, B=1, …).</p>

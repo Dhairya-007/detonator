@@ -51,7 +51,6 @@ export class Level44Component implements OnInit, LevelComponent {
     // Encode: forward → shift then reverse; reverse → reverse then shift.
     const shifted = this.plain.split('').map(c => String.fromCharCode(((c.charCodeAt(0) - 65 + this.shift) % 26) + 65)).join('');
     this.cipher = this.direction === 'forward' ? [...shifted].reverse().join('') : [...this.plain].reverse().join('').split('').map(c => String.fromCharCode(((c.charCodeAt(0) - 65 + this.shift) % 26) + 65)).join('');
-    this.game.startTimer(180);
     this.game.setInstructions(`
       <p><b>Device 44 — Two-Stage Cipher</b></p>
       <p>Two transformations were chained: Caesar shift + string reverse, in some order.</p>

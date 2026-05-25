@@ -7,7 +7,7 @@
         {{ game.tier().name }}
       </span>
       <span>SCORE <b>{{ game.score() }}</b></span>
-      <span class="mist">MISTAKES <b>{{ game.mistakes() }}/3</b></span>
+      <span class="mist">MISTAKES <b>{{ game.mistakes() }}/{{ game.tier().maxMistakes }}</b></span>
       <span>HINTS <b>{{ game.hintsUsed() }}/3</b></span>
       <span class="inst">INSTABILITY <b>{{ game.instability() }}%</b></span>
       <span class="timer" [class.warn]="(game.timeLeft() ?? 999) <= 15">

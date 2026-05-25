@@ -52,7 +52,6 @@ export class Level33Component implements OnInit, LevelComponent {
     this.game.registerLevel(this);
     this.serial = this.game.serial();
     this.target = 9 + rnd(10);
-    this.game.startTimer(150);
     this.game.setInstructions(`
       <p><b>Device 33 — Constrained Sum</b></p>
       <p>Set 3 dials so they sum to the TARGET, but each dial has a constraint:</p>

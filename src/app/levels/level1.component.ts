@@ -52,7 +52,7 @@ export class Level1Component implements OnInit, LevelComponent {
       <div class="rule">RULE B — Otherwise, cut the <b style="color:var(--red)">RED</b> wire.</div>
       <div class="rule">RULE C — Then press <b style="color:var(--red)">DETONATE</b>.</div>
       <div class="rule note">CLUE — Serial always ends with a digit. The badge above shows ODD/EVEN for you.</div>
-      <p style="color:var(--dim)">Cutting an extra wire counts as a mistake.</p>
+      <p style="color:var(--dim)">Cutting an extra wire counts as a mistake. No timer — take your time.</p>
     `);
   }
 

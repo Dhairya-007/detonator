@@ -50,18 +50,16 @@ export class Level31Component implements OnInit, LevelComponent {
   ngOnInit() {
     this.game.registerLevel(this);
     this.serial = this.game.serial();
-    this.word = pick(['EXPLODE','PRIMER','WIRING','SIGNAL','CIRCUIT','PAYLOAD']);
+    this.word = pick(['DETONATOR','RESISTANCE','TRIGGERED','EXPLOSIVE','TRANSFORMER','COUNTDOWN','THRESHOLD','OSCILLATOR']);
     let arr: string[];
     do { arr = shuffle(this.word.split('')); }
     while (arr.join('') === this.word);
     this.scrambled = arr;
-    this.game.startTimer(120);
     this.game.setInstructions(`
       <p><b>Device 31 — Anagram Lock</b></p>
       <p>Rearrange the scrambled letters to spell one English word.</p>
       <div class="rule">Click letters in order to build the answer. UNDO removes the last pick.</div>
       <div class="rule note">It's a word you'd see in a bomb manual. Think parts of a device.</div>
-      <div class="rule warn">⏱ 120s.</div>
     `);
   }
 

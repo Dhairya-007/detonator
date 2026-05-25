@@ -112,7 +112,6 @@ export class Level41Component implements OnInit, LevelComponent {
     this.p1Solution = this.colors.indexOf(isOdd(lastDigit(this.serial)) ? 'blue' : 'red');
     this.p2Target = vowelsIn(this.serial) + lastDigit(this.serial);
     this.p3Numbers = shuffle([3 + rnd(5), 8 + rnd(5), 14 + rnd(5), 22 + rnd(5)]);
-    this.game.startTimer(240);
     this.game.setInstructions(`
       <p><b>Device 41 — Quad Composite</b></p>
       <p>Four phases. Complete in order.</p>
@@ -120,8 +119,7 @@ export class Level41Component implements OnInit, LevelComponent {
       <div class="rule">P2 — set bits so binary value = (vowels + last digit).</div>
       <div class="rule">P3 — press the 4 buttons in ascending order.</div>
       <div class="rule">P4 — pick the digit equal to (max of P3 buttons) mod 10.</div>
-      <div class="rule warn">⏱ 240s.</div>
-    `);
+          `);
   }
 
   cutWire(i: number) {

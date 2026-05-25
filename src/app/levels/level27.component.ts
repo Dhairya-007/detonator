@@ -51,12 +51,11 @@ export class Level27Component implements OnInit, LevelComponent {
   ngOnInit() {
     this.game.registerLevel(this);
     this.serial = this.game.serial();
-    this.bytes = Array.from({ length: 6 }, () => rnd(256));
+    this.bytes = Array.from({ length: 9 }, () => rnd(256));
     this.enabled = this.bytes.map(() => false);
     // Pick a target reachable by some subset (xor of a random subset).
-    const seed = Array.from({ length: 6 }, () => Math.random() < 0.5);
+    const seed = Array.from({ length: 9 }, () => Math.random() < 0.5);
     this.target = this.bytes.reduce((x, b, i) => seed[i] ? x ^ b : x, 0);
-    this.game.startTimer(180);
     this.game.setInstructions(`
       <p><b>Device 27 — XOR Checksum</b></p>
       <p>XOR (exclusive or) of bits: 1 only if bits differ. Same byte XOR'd twice cancels out.</p>
@@ -76,13 +75,14 @@ export class Level27Component implements OnInit, LevelComponent {
   }
 
   private solve(): boolean[] {
-    // Brute-force 64 combinations (6 bytes).
-    for (let m = 0; m < 64; m++) {
+    const N = this.bytes.length;
+    const lim = 1 << N;
+    for (let m = 0; m < lim; m++) {
       let x = 0;
-      for (let i = 0; i < 6; i++) if (m & (1 << i)) x ^= this.bytes[i];
-      if (x === this.target) return [0,1,2,3,4,5].map(i => !!(m & (1 << i)));
+      for (let i = 0; i < N; i++) if (m & (1 << i)) x ^= this.bytes[i];
+      if (x === this.target) return Array.from({ length: N }, (_, i) => !!(m & (1 << i)));
     }
-    return Array(6).fill(false);
+    return Array(N).fill(false);
   }
 
   onDetonate() {

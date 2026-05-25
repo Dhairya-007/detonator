@@ -48,14 +48,12 @@ export class Level20Component implements OnInit, LevelComponent {
     this.a = 3 + rnd(12);
     this.b = 2 + rnd(9);
     this.op = pick<Op>(['+','-','×']);
-    this.game.startTimer(60);
     this.game.setInstructions(`
       <p><b>Device 20 — Modular Math</b></p>
       <p>Compute the expression and take its value modulo 10 (the last digit).</p>
       <div class="rule">Pick the matching digit button.</div>
       <div class="rule note">EXAMPLE — (7 × 8) mod 10 = 56 mod 10 = 6.</div>
-      <div class="rule warn">⏱ 60s.</div>
-    `);
+          `);
   }
 
   get answer(): number {

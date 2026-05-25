@@ -52,7 +52,7 @@ export class Level25Component implements OnInit, LevelComponent {
     this.rule = pick<Rule>(['arith','geom','sq','fib']);
     this.generate();
     const decoys = new Set<number>([this.answer]);
-    while (decoys.size < 4) decoys.add(this.answer + (rnd(2) ? 1 : -1) * (1 + rnd(8)));
+    while (decoys.size < 6) decoys.add(this.answer + (rnd(2) ? 1 : -1) * (1 + rnd(12)));
     this.choices = shuffle([...decoys]);
     this.game.setInstructions(`
       <p><b>Device 25 — Pattern Completion</b></p>
@@ -64,21 +64,21 @@ export class Level25Component implements OnInit, LevelComponent {
 
   private generate() {
     if (this.rule === 'arith') {
-      const a = 2 + rnd(5), d = 2 + rnd(5);
-      this.seq = [a, a + d, a + 2 * d, a + 3 * d];
-      this.answer = a + 4 * d;
+      const a = 3 + rnd(9), d = 3 + rnd(7);
+      this.seq = [a, a + d, a + 2 * d, a + 3 * d, a + 4 * d];
+      this.answer = a + 5 * d;
     } else if (this.rule === 'geom') {
-      const a = 1 + rnd(3), r = 2 + rnd(2);
-      this.seq = [a, a * r, a * r * r, a * r * r * r];
-      this.answer = a * r * r * r * r;
+      const a = 2 + rnd(4), r = 2 + rnd(3);
+      this.seq = [a, a * r, a * r * r, a * r * r * r, a * r * r * r * r];
+      this.answer = a * Math.pow(r, 5);
     } else if (this.rule === 'sq') {
-      const start = 2 + rnd(3);
-      this.seq = [start, start + 1, start + 2, start + 3].map(n => n * n);
-      this.answer = (start + 4) * (start + 4);
+      const start = 3 + rnd(5);
+      this.seq = [start, start + 1, start + 2, start + 3, start + 4].map(n => n * n);
+      this.answer = (start + 5) * (start + 5);
     } else {
-      const a = 1 + rnd(3), b = 1 + rnd(3);
-      this.seq = [a, b, a + b, a + 2 * b];
-      this.answer = 2 * a + 3 * b;
+      const a = 1 + rnd(5), b = 1 + rnd(5);
+      this.seq = [a, b, a + b, a + 2 * b, 2 * a + 3 * b];
+      this.answer = 3 * a + 5 * b;
     }
   }
 

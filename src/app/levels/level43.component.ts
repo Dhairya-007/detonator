@@ -70,10 +70,9 @@ export class Level43Component implements OnInit, LevelComponent {
     this.serial = this.game.serial();
     const shuffled = [...COLORS].sort(() => Math.random() - 0.5);
     this.secret = shuffled.slice(0, 5);
-    this.game.startTimer(360);
     this.game.setInstructions(`
       <p><b>Device 43 — Mastermind HARD</b></p>
-      <p>5-slot secret using 5 distinct colors from the 8-color palette. 8 attempts.</p>
+      <p>5-slot secret using 5 distinct colors from the 8-color palette. 6 attempts only.</p>
       <div class="rule">SECRET HAS NO DUPLICATES — this lets you use each ○ pip definitively.</div>
       <div class="rule">● = right color & position. ○ = right color, wrong position.</div>
     `);
@@ -101,7 +100,7 @@ export class Level43Component implements OnInit, LevelComponent {
     this.guesses = [...this.guesses, { picks, correct, misplaced }];
     this.current = ['', '', '', '', ''];
     if (correct === 5) { this.cracked = true; this.game.pushLog({ text: 'Cracked — DETONATE', kind: 'ok' }); }
-    else if (this.guesses.length >= 8) this.game.mistake('Out of guesses');
+    else if (this.guesses.length >= 6) this.game.mistake('Out of guesses');
     this.cd.markForCheck();
   }
 

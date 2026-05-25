@@ -51,38 +51,40 @@ export class Level39Component implements OnInit, LevelComponent {
   ngOnInit() {
     this.game.registerLevel(this);
     this.serial = this.game.serial();
-    // Generate a pool of 8 numbers, ensure at least one valid 3-subset summing to target.
-    const chosen = shuffle([3,5,7,11,13,17,19,23]).slice(0, 3);
+    // 4-subset out of 10 — ULTRA LEGEND tier difficulty.
+    const chosen = shuffle([3,5,7,11,13,17,19,23,29,31]).slice(0, 4);
     this.target = chosen.reduce((a, b) => a + b, 0);
-    const rest = shuffle([1,2,4,6,8,9,10,14,15,16,18,20,21,22,25])
+    const rest = shuffle([1,2,4,6,8,9,10,14,15,16,18,20,21,22,25,27])
       .filter(n => !chosen.includes(n))
-      .slice(0, 5);
+      .slice(0, 6);
     this.pool = shuffle([...chosen, ...rest]);
-    this.game.startTimer(150);
     this.game.setInstructions(`
       <p><b>Device 39 — Subset Sum</b></p>
-      <p>Choose exactly 3 numbers from the pool whose sum equals OUTPUT.</p>
+      <p>Choose exactly 4 numbers from the pool whose sum equals OUTPUT.</p>
       <div class="rule">Click a tile to select; click again to deselect.</div>
-      <div class="rule">Exactly 3 picks. No repeats.</div>
+      <div class="rule">Exactly 4 picks. No repeats.</div>
     `);
   }
 
   toggle(i: number) {
     this.audio.click();
     if (this.picks.includes(i)) this.picks = this.picks.filter(p => p !== i);
-    else if (this.picks.length < 3) this.picks = [...this.picks, i];
+    else if (this.picks.length < 4) this.picks = [...this.picks, i];
   }
   get sum() { return this.picks.reduce((s, i) => s + this.pool[i], 0); }
 
   private solve(): number[] {
     const n = this.pool.length;
-    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (let k = j + 1; k < n; k++)
-      if (this.pool[i] + this.pool[j] + this.pool[k] === this.target) return [i, j, k];
+    for (let i = 0; i < n; i++)
+      for (let j = i + 1; j < n; j++)
+        for (let k = j + 1; k < n; k++)
+          for (let l = k + 1; l < n; l++)
+            if (this.pool[i] + this.pool[j] + this.pool[k] + this.pool[l] === this.target) return [i, j, k, l];
     return [];
   }
 
   onDetonate() {
-    if (this.picks.length !== 3) return this.game.mistake(`Picked ${this.picks.length}, need exactly 3`);
+    if (this.picks.length !== 4) return this.game.mistake(`Picked ${this.picks.length}, need exactly 4`);
     if (this.sum !== this.target) return this.game.mistake(`Sum ${this.sum} ≠ ${this.target}`);
     this.game.detonateSuccess();
   }

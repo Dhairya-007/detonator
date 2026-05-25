@@ -102,14 +102,13 @@ export class Level10Component implements OnInit, OnDestroy, LevelComponent {
     this.p3Choices = shuffle(SYM_POOL).slice(0, 4);
     this.p3Solution = vowelsIn(this.serial) % 4;
 
-    this.game.startTimer(180);
     this.game.setInstructions(`
       <p><b>Device 10 — Master Device</b></p>
       <p>Three sequential phases. Each must clear before the next opens.</p>
       <div class="rule"><b>PHASE 1 — Wire</b>: last digit ODD → cut <b style="color:var(--cyan)">BLUE</b>. EVEN → cut <b style="color:var(--red)">RED</b>.</div>
       <div class="rule"><b>PHASE 2 — Frequency</b>: tune within ±1 of the hidden target. Drag dial / arrow keys.</div>
       <div class="rule"><b>PHASE 3 — Symbol</b>: pick the symbol at index <b>(vowels in serial) mod 4</b>. Index 0..3 left→right.</div>
-      <div class="rule warn">⏱ 180s total. The badges above show parity and vowel count.</div>
+      <div class="rule warn">The badges above show parity and vowel count.</div>
     `);
   }
 

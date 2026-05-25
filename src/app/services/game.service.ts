@@ -1,6 +1,6 @@
 import { Injectable, signal, computed } from '@angular/core';
 import { AudioService } from './audio.service';
-import { Hint, LevelComponent, LogEntry, ModalState, TOTAL_LEVELS, tierOf } from './level.types';
+import { Hint, LevelComponent, LogEntry, ModalState, TOTAL_LEVELS, TierInfo, tierOf } from './level.types';
 import { genSerial } from './utils';
 
 @Injectable({ providedIn: 'root' })
@@ -41,6 +41,13 @@ export class GameService {
     this.currentLevel = c;
   }
 
+  /** Read the current tier's difficulty configuration. */
+  tierConfig(): TierInfo { return this.tier(); }
+  /** Complexity factor 1..10. Levels scale wire/choice counts and tolerances from this. */
+  complexity(): number { return this.tier().complexity; }
+  /** Number of phases this level should run, if it supports phases. */
+  phases(): number { return this.tier().phases; }
+
   beginLevel() {
     this.mistakes.set(0);
     this.hintsUsed.set(0);
@@ -48,7 +55,11 @@ export class GameService {
     this.serial.set(genSerial());
     this.log.set([]);
     this.startTime = Date.now();
-    this.pushLog({ text: `──── DEVICE ${this.level()} ARMED ────`, kind: 'info' });
+    const t = this.tier();
+    this.pushLog({ text: `──── DEVICE ${this.level()} ARMED [${t.name}] ────`, kind: 'info' });
+    // Default timer driven by tier. Levels may call startTimer() to override.
+    this.stopTimer();
+    if (t.timerSec > 0) this.startTimer(t.timerSec);
   }
 
   pushLog(entry: LogEntry) {
@@ -61,7 +72,7 @@ export class GameService {
     this.pushLog({ text: '✗ ' + why, kind: 'bad' });
     this.audio.bad();
     this.flash('#ff3344');
-    if (this.mistakes() >= 3) {
+    if (this.mistakes() >= this.tier().maxMistakes) {
       setTimeout(() => this.fail('TOO MANY ERRORS'), 400);
     }
   }

@@ -62,7 +62,6 @@ export class Level37Component implements OnInit, LevelComponent {
     this.gateA = pick<Gate>(['AND','OR','XOR','NAND']);
     this.gateB = pick<Gate>(['AND','OR','XOR','NAND']);
     this.target = Math.random() < 0.5;
-    this.game.startTimer(120);
     this.game.setInstructions(`
       <p><b>Device 37 — Two-Gate Chain</b></p>
       <p>Two gates connected: A takes IN1 and IN2; B takes A's output and IN3.</p>
